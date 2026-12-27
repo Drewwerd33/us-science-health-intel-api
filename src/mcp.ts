@@ -166,6 +166,15 @@ export async function handleMcpRequest(request: Request, origin: string, corsHea
       { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders } },
     );
   }
+
+  // A JSON body of `null`, an array, or a primitive parses fine but is not a JSON-RPC request object.
+  // Reject it with -32600 instead of dereferencing it (which threw and surfaced as a Cloudflare 1101 / HTTP 500).
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    return new Response(
+      JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request: body must be a single JSON-RPC request object' } }),
+      { status: 400, headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders } },
+    );
+  }
   const id = body.id ?? null;
   const method = body.method ?? '';
   const reply = (result: unknown) =>
