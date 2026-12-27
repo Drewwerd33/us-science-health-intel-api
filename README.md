@@ -17,7 +17,7 @@ Live, zero-API-key **REST + Streamable HTTP MCP** API on Cloudflare Workers for 
 
 ---
 
-## US Intel API Suite (5 Live Workers · 29 REST Endpoints & MCP Tools)
+## US Intel API Suite (6 Live Workers · 34 REST Endpoints & MCP Tools)
 
 Explore the full zero-API-key portfolio at the **[US Public Data Intel Hub](https://intel-hub.usb2bintel.workers.dev)** (live status: [`/status`](https://intel-hub.usb2bintel.workers.dev/status)):
 
@@ -28,3 +28,4 @@ Explore the full zero-API-key portfolio at the **[US Public Data Intel Hub](http
 | **US Macro Intel** | US Treasury Debt & Rates, FDIC Banks/Failures, SEC XBRL, World Bank | [Docs](https://us-macro-intel-api.usb2bintel.workers.dev/docs) | 5 | [Repo](https://github.com/Drewwerd33/us-macro-intel-api) |
 | **US Science & Health Intel** | PubMed, OpenAlex/Crossref, ClinicalTrials v2, CMS NPI, bioRxiv/medRxiv | [Docs](https://us-science-health-intel-api.usb2bintel.workers.dev/docs) | 5 | [Repo](https://github.com/Drewwerd33/us-science-health-intel-api) |
 | **US Dev & OSS Intel** | NIST NVD CVEs, npm, PyPI, Crates.io, Docker Hub | [Docs](https://us-dev-oss-intel-api.usb2bintel.workers.dev/docs) | 5 | [Repo](https://github.com/Drewwerd33/us-dev-oss-intel-api) |
+| **US Geo & Climate Intel** | NOAA/NWS Alerts, USGS Earthquakes, OpenFEMA, Weather, Census Geocode | [Docs](https://us-geo-climate-intel-api.usb2bintel.workers.dev/docs) | 5 | [Repo](https://github.com/Drewwerd33/us-geo-climate-intel-api) |
