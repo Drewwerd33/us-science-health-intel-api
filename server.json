@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.drewwerd33/us-science-health-intel",
+  "title": "US Science, Biomedical & Healthcare Intel API",
+  "description": "Live PubMed, OpenAlex/Crossref, ClinicalTrials.gov v2, CMS NPI providers & bioRxiv preprints MCP.",
+  "repository": {
+    "url": "https://github.com/Drewwerd33/us-science-health-intel-api",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://us-science-health-intel-api.usb2bintel.workers.dev/mcp"
+    }
+  ]
+}
