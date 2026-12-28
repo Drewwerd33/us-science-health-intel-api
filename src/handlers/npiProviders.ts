@@ -1,4 +1,4 @@
-import { HandlerResult, NpiProviderRecord } from '../types';
+import { ApiError, HandlerResult, NpiProviderRecord } from '../types';
 import { clampLimit, fetchWithRetry } from '../utils/http';
 
 export interface NpiProvidersParams {
@@ -35,6 +35,13 @@ interface RawNpiResult {
 export async function searchNpiProviders(params: NpiProvidersParams = {}): Promise<HandlerResult<NpiProviderRecord>> {
   const limit = clampLimit(params.limit, 10, 50);
   const qs = new URLSearchParams({ version: '2.1', limit: String(limit) });
+
+  // An NPI is exactly 10 digits. Reject anything else up front (REST 400 / MCP isError)
+  // instead of forwarding it to NPPES and returning an empty 200 result.
+  const numberRaw = params.number?.trim();
+  if (numberRaw && !/^\d{10}$/.test(numberRaw)) {
+    throw new ApiError('Invalid NPI number "' + numberRaw.slice(0, 40) + '": an NPI must be exactly 10 digits.', 400);
+  }
 
   let hasSpecific = false;
   if (params.number?.trim()) { qs.set('number', params.number.trim()); hasSpecific = true; }
